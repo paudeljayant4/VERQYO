@@ -320,6 +320,15 @@ section{
 .btn:hover{background:var(--fg);color:var(--bg);}
 .btn.solid:hover{background:var(--card);color:var(--fg);}
 .btn:active{transform:scale(0.97);transition:transform 80ms ease;}
+.btn.disabled{
+  opacity:0.5;
+  cursor:not-allowed;
+  pointer-events:none;
+}
+.btn.disabled:hover{
+  background:var(--accent);
+  color:var(--on-accent);
+}
 
 /* Sections */
 section{
@@ -1114,7 +1123,12 @@ html{scroll-behavior:smooth;}
  var pics={'2':'media/midnight-series.png','3':'media/midnight-series.png','4':'media/midnight-series.png','5':'media/midnight-series.png'};
  var html='';
  for(var i=2;i<=5;i++){
-  html+='<article class="card"><div class="ph photo"><img src="'+pics[i]+'" width="720" height="788" alt="Washed black VERQYO t-shirt mockup – Midnight Series piece 0'+i+'" loading="lazy"></div><div class="body"><span class="meta">MIDNIGHT SERIES · PIECE 0'+i+' · DROP '+(i-1)+'</span><h3><span class="prod-num">MID-0'+i+'</span>The Midnight Series Limited Edition</h3><p>Washed black oversized tee with embossed VERQYO logo.</p><span class="price">NPR 2,499</span><p>Available from December 1, 2026</p><a class="btn" href="'+link+'" target="_blank" rel="noopener">Reserve this piece</a></div></article>';
+  var soldOut = i <= 4; // pieces 02, 03, 04 sold out (3 pieces)
+  var price = soldOut ? 'Sold Out' : 'NPR 3,500';
+  var btnText = soldOut ? 'Sold Out' : 'Reserve this piece';
+  var btnClass = soldOut ? 'btn disabled' : 'btn';
+  var note = soldOut ? '<p class="note">limited edition is never meant to be only one</p>' : '<p>Available from December 1, 2026</p>';
+  html+='<article class="card'+(soldOut?' sold-out':'')+'"><div class="ph photo"><img src="'+pics[i]+'" width="720" height="788" alt="Washed black VERQYO t-shirt mockup – Midnight Series piece 0'+i+'" loading="lazy"></div><div class="body"><span class="meta">MIDNIGHT SERIES · PIECE 0'+i+' · DROP '+(i-1)+'</span><h3><span class="prod-num">MID-0'+i+'</span>The Midnight Series Limited Edition</h3><p>Washed black oversized tee with embossed VERQYO logo.</p><span class="price">'+price+'</span>'+note+'<a class="'+btnClass+'" href="'+link+'" target="_blank" rel="noopener"'+(soldOut?' aria-disabled="true"':'')+'>'+btnText+'</a></div></article>';
  }
  var dEl=document.getElementById('drops');if(!dEl.children.length)dEl.innerHTML=html;
 
