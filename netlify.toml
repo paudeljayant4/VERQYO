@@ -1,0 +1,150 @@
+# Netlify Configuration for VERQYO
+# Security headers and deployment settings
+
+[build]
+  # Only the whitelisted storefront assets are published (see _buildpublic.js).
+  # Internal files (_backup/, _audit/, .tunnel/, node_modules/, test scripts,
+  # logs, historical HTML copies) are never staged into public/ and therefore
+  # never uploaded — the primary publish-isolation control.
+  command = "node _buildpublic.js"
+  publish = "public"
+
+# Security Headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Content Security Policy (also in HTML meta tag for defense-in-depth)
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"
+
+    # Prevent MIME type sniffing
+    X-Content-Type-Options = "nosniff"
+
+    # Prevent clickjacking (also in CSP frame-ancestors)
+    X-Frame-Options = "DENY"
+
+    # Referrer policy
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+    # Permissions policy (restrict browser features)
+    Permissions-Policy = "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
+
+    # HSTS (only effective on HTTPS)
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+
+    # Cross-Origin policies
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Resource-Policy = "same-origin"
+
+# Cache Control for Assets
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Functions Configuration
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Redirects (if needed)
+[[redirects]]
+  from = "/admin/*"
+  to = "/#adm-login"
+  status = 302
+
+# Block access to internal/private directories
+[[redirects]]
+  from = "/_backup/*"
+  to = "/404"
+  status = 404
+
+[[redirects]]
+  from = "/_audit/*"
+  to = "/404"
+  status = 404
+
+[[redirects]]
+  from = "/_img_split/*"
+  to = "/404"
+  status = 404
+
+[[redirects]]
+  from = "/_perf/*"
+  to = "/404"
+  status = 404
+
+[[redirects]]
+  from = "/lighthouse/*"
+  to = "/404"
+  status = 404
+
+[[redirects]]
+  from = "/thumbs5/*"
+  to = "/404"
+  status = 404
+
+# Block vulnerable/stale historical HTML copies (pre-containment: direct api.netlify.com + PAT)
+[[redirects]]
+  from = "/.tunnel/*"
+  to = "/404"
+  status = 404
+
+[[redirects]]
+  from = "/verqyo-original.html"
+  to = "/404"
+  status = 404
+
+[[redirects]]
+  from = "/verqyo.html.backup*"
+  to = "/404"
+  status = 404
+
+[[redirects]]
+  from = "/verqyo.html.bak*"
+  to = "/404"
+  status = 404
+
+[[redirects]]
+  from = "/verqyo.html.pre-*"
+  to = "/404"
+  status = 404
+
+[[redirects]]
+  from = "/verqyo.html.final-*"
+  to = "/404"
+  status = 404
+
+# Block tunnel / server / build tooling (no public purpose)
+[[redirects]]
+  from = "/node_modules/*"
+  to = "/404"
+  status = 404
+
+[[redirects]]
+  from = "/tunnel.log"
+  to = "/404"
+  status = 404
+
+[[redirects]]
+  from = "/server.log"
+  to = "/404"
+  status = 404
+
+[[redirects]]
+  from = "/_serve8811.js"
+  to = "/404"
+  status = 404
+
+# Edge Functions (if using)
+# [edge_functions]
+#   path = "netlify/edge-functions"
