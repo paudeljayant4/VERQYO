@@ -1,0 +1,82 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.secret
+*.key
+*.pem
+
+# Internal audit & performance reports
+_audit/
+VERQYO_CURRENT_STAGE.md
+PERFORMANCE_AUDIT.md
+PERFORMANCE_CYCLE_*.md
+OVERNIGHT_PERFORMANCE_CYCLE.md
+SECURITY_AUDIT.md
+FINDINGS_REGISTER.md
+REMEDIATION_LOG.md
+PERFORMANCE_COMPARISON.md
+FINAL_ACCEPTANCE.md
+CRITICAL_REMEDIATION.md
+POST_REMEDIATION_INDEPENDENT_AUDIT.md
+AUTH_CONFIG_NEGATIVE_TESTS.md
+VERQYO_TEST_RECONCILIATION.md
+
+# Local server scripts
+_serve8811.js
+*serve*.js
+
+# Logs, backups, temporary files
+*.log
+*.backup
+*.bak
+*.tmp
+*.temp
+.tmp/
+temp/
+.tunnel/
+tunnel/
+
+# Local caches
+.node-cache/
+.cache/
+.esbuild-cache/
+*.tsbuildinfo
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Backup and audit directories
+_backup/
+_perf/
+_img_split/
+thumbs5/
+lighthouse/
+
+# Test artifacts
+test-*.js.bak-*
+test-*.js.new
+test-*-out.txt
+*_out.txt
+verqyo-out.txt
+baseline-test-output.txt
+admin-out.txt
+authflow-out.txt
+sec-out.txt
+
+# Verqyo backups
+verqyo-original.html
+verqyo.html.backup
+verqyo.html.bak-*
+verqyo.html.final-audit-*
+verqyo.html.pre-*-backup
+verqyo.html.pre-image-fix
+
+# Large JSON files
+skills-registry.json
