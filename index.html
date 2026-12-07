@@ -924,6 +924,7 @@ input,select,textarea{border-radius:0;min-height:48px;}
   padding:0.25rem 0.5rem;
   font-weight:600;
 }
+#drops .card:first-child .ph::after{content:none;}
 
 
 /* Image presentation */
@@ -1069,9 +1070,7 @@ html{scroll-behavior:smooth;}
 </div></section>
 
 <section id="limited"><div class="wrap">
- <p class="tag reveal">LIMITED EDITIONS</p>
- <h2 class="reveal">Once it’s gone, it’s gone</h2>
- <p class="lead reveal">Small-batch drops, made in limited quantities. Message us to reserve your piece before it sells out.</p>
+ <p class="tag reveal">Limited edition</p>
  <!-- WhatsApp button removed -->
  <div class="grid drops reveal stagger-2" id="drops" style="margin-top:2rem"></div>
 </div></section>
@@ -1123,12 +1122,7 @@ html{scroll-behavior:smooth;}
  var pics={'2':'media/midnight-series.png','3':'media/midnight-series.png','4':'media/midnight-series.png','5':'media/midnight-series.png'};
  var html='';
  for(var i=2;i<=5;i++){
-  var soldOut = i <= 4; // pieces 02, 03, 04 sold out (3 pieces)
-  var price = soldOut ? 'Sold Out' : 'NPR 3,500';
-  var btnText = soldOut ? 'Sold Out' : 'Reserve this piece';
-  var btnClass = soldOut ? 'btn disabled' : 'btn';
-  var note = soldOut ? '<p class="note">limited edition is never meant to be only one</p>' : '<p>Available from December 1, 2026</p>';
-  html+='<article class="card'+(soldOut?' sold-out':'')+'"><div class="ph photo"><img src="'+pics[i]+'" width="720" height="788" alt="Washed black VERQYO t-shirt mockup – Midnight Series piece 0'+i+'" loading="lazy"></div><div class="body"><span class="meta">MIDNIGHT SERIES · PIECE 0'+i+' · DROP '+(i-1)+'</span><h3><span class="prod-num">MID-0'+i+'</span>The Midnight Series Limited Edition</h3><p>Washed black oversized tee with embossed VERQYO logo.</p><span class="price">'+price+'</span>'+note+'<a class="'+btnClass+'" href="'+link+'" target="_blank" rel="noopener"'+(soldOut?' aria-disabled="true"':'')+'>'+btnText+'</a></div></article>';
+  html+='<article class="card sold-out"><div class="ph photo"><img src="'+pics[i]+'" width="720" height="788" alt="Washed black VERQYO t-shirt mockup – Midnight Series piece 0'+i+'" loading="lazy"></div><div class="body"><span class="meta">MIDNIGHT SERIES · PIECE 0'+i+' · DROP '+(i-1)+'</span><h3><span class="prod-num">MID-0'+i+'</span>The Midnight Series Limited Edition</h3><span class="price">Sold Out</span><a class="btn disabled" href="'+link+'" target="_blank" rel="noopener" aria-disabled="true">Sold Out</a></div></article>';
  }
  var dEl=document.getElementById('drops');if(!dEl.children.length)dEl.innerHTML=html;
 
